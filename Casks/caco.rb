@@ -4,8 +4,8 @@
 # The release workflow's `cask` job rewrites version and sha256 after it has
 # uploaded the zip, so this file always names the newest published release.
 cask "caco" do
-  version "4.6.2"
-  sha256 "790a869743fc6a790e51d539354f73c8d23033cc4fd1c92438160b8744157f0b"
+  version "4.6.3"
+  sha256 "f1a3d4ebf6e129cf9a2b9205a8032d1e20de5ff910c6a88d2e0234ed18e1dbdf"
 
   url "https://github.com/mythofmeat/caco/releases/download/v#{version}/caco-#{version}-macos-arm64.zip"
   name "Caco"
