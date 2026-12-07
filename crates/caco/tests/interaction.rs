@@ -392,9 +392,11 @@ fn a_delete_can_be_undone_from_the_status_bar() {
     app.get_by_label("Delete").click_accesskit();
     settle(&mut app);
     assert_eq!(wads_in_library(&conn), 2);
+    let moved = format!("Moved {first} to the Trash.");
     assert!(
-        app.query_by_label(&format!("Moved {first} to the Trash."))
-            .is_some()
+        app.query_by_label(&moved).is_some(),
+        "the status bar says {:?}, not {moved:?}",
+        app.state().notification_text()
     );
     assert_ne!(app.state().selected_wad_title().unwrap(), first);
 

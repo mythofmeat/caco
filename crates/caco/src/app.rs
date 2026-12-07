@@ -796,6 +796,12 @@ impl CacoApp {
         Some(&self.state.wads[index].title)
     }
 
+    /// What the status bar says. Public for `tests/interaction.rs`, so that a test looking for
+    /// one line there can say which line it found instead.
+    pub fn notification_text(&self) -> Option<&str> {
+        self.state.notification.as_ref().map(|n| n.text.as_str())
+    }
+
     /// Clear the status bar. Public for `tests/snapshots.rs`: a notification goes away by
     /// the clock, and a picture must not depend on how long a run took to get there.
     pub fn dismiss_notification(&mut self) {
