@@ -30,7 +30,7 @@ shlex.workspace = true
 resvg = { version = "0.50", default-features = false }
 
 [dev-dependencies]
-egui_kittest = { version = "0.37", features = ["wgpu", "snapshot", "eframe"] }
+egui_kittest = { version = "0.38", features = ["wgpu", "snapshot", "eframe"] }
 tempfile.workspace = true
 # Writes the listing of the screenshot harness's copy of idgames.
 flate2.workspace = true

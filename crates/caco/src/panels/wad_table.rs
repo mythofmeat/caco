@@ -100,11 +100,14 @@ pub fn render(ui: &mut egui::Ui, state: &mut AppState, view_top: f32) -> Option<
         .body(|mut body| {
             if let Some(row) = reveal_row {
                 let left_top = body.ui_mut().cursor().left_top();
-                let spacing = body.ui_mut().spacing().item_spacing.y;
-                let top = row as f32 * (row_height + spacing);
+                // As `TableBody::rows` spaces them: a row's height is inside its cell margin,
+                // and the line between rows takes room of its own. `item_spacing` is not used.
+                let style = &body.ui_mut().visuals().table;
+                let outer_height = row_height + style.cell_margin.sum().y;
+                let top = row as f32 * (outer_height + style.row_stroke.width);
                 reveal_rect = Some(egui::Rect::from_min_size(
                     left_top + egui::vec2(0.0, top),
-                    egui::vec2(1.0, row_height + spacing),
+                    egui::vec2(1.0, outer_height),
                 ));
             }
             let wad_count = state.wads.len();
