@@ -394,7 +394,7 @@ pub fn paint_thumbnail(
     painter.add(
         egui::epaint::RectShape::filled(rect, rounding, Color32::WHITE).with_texture(
             picture.id(),
-            picture_crop(picture.size(), rect.aspect_ratio()),
+            picture_crop(picture.resolution(), rect.aspect_ratio()),
         ),
     );
 }
@@ -786,8 +786,9 @@ pub fn apply_doom_theme(ctx: &egui::Context) {
     // What can be clicked says so, wherever the pointer finds it.
     visuals.interact_cursor = Some(egui::CursorIcon::PointingHand);
 
-    // Striped table rows
-    visuals.striped = true;
+    // Striped rows, in tables and in grids, as the one `Visuals::striped` gave both before 0.38.
+    visuals.grid.striped = true;
+    visuals.table.striped = true;
 
     // A menu or a tooltip over a panel of nearly the same colour needs an edge of its own.
     visuals.window_stroke = egui::Stroke::new(1.0_f32, BORDER_MED);

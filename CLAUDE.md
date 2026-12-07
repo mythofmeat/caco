@@ -148,8 +148,8 @@ zip = "9"
 image = "0.25"          # thumbnails
 reqwest = "0.13"        # HTTP (blocking, rustls; `query` feature is opt-in)
 flate2 = "1"            # the idgames listing is a .gz, which reqwest only unwraps for a Content-Encoding
-eframe = "0.37"         # GUI (wgpu renderer by default since 0.36)
-egui = "0.37"
+eframe = "0.38"         # GUI (wgpu renderer by default since 0.36)
+egui = "0.38"
 ```
 
 ## Key Patterns

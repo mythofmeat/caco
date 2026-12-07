@@ -86,9 +86,9 @@ unicode-normalization = "0.1"
 urlencoding = "2"
 
 # GUI
-eframe = "0.37"
-egui = "0.37"
-egui_extras = { version = "0.37", features = ["syntect"] }
+eframe = "0.38"
+egui = "0.38"
+egui_extras = { version = "0.38", features = ["syntect"] }
 rfd = "0.18"
 open = "5"
 
