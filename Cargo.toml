@@ -76,8 +76,7 @@ reqwest = { version = "0.13", features = ["json", "blocking", "query"] }
 # script; cc 1.6 snapshots the environment before that rewrite lands, so any
 # CFLAGS carrying -O2 (makepkg always exports one) wins and the build dies with
 # "must not be compiled with optimizations". Drop this once an aws-lc-sys
-# release builds under `CFLAGS=-O2` with cc >= 1.6 — verify.yml sets that
-# CFLAGS, so the weekly deps PR will say when. `cargo upgrade` skips `=` pins.
+# release builds under `CFLAGS=-O2` with cc >= 1.6.
 cc = "=1.5.1"
 
 # Text processing (sources)
