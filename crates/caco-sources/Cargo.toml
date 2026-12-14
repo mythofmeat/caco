@@ -2,6 +2,9 @@
 name = "caco-sources"
 version.workspace = true
 edition.workspace = true
+publish.workspace = true
+description.workspace = true
+authors.workspace = true
 
 [dependencies]
 caco-core.workspace = true
