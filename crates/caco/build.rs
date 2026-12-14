@@ -16,7 +16,8 @@ fn main() {
     println!("cargo::rerun-if-changed={}", svg_path.display());
 
     let svg = std::fs::read(&svg_path).expect("read assets/caco.svg");
-    let tree = usvg::Tree::from_data(&svg, &usvg::Options::default()).expect("parse caco.svg");
+    let tree = usvg::Tree::from_data(&svg, &usvg::Options::default(), &usvg::Resolvers::default())
+        .expect("parse caco.svg");
 
     let size = tree.size();
     let transform =

@@ -2,6 +2,9 @@
 name = "caco-sources"
 version.workspace = true
 edition.workspace = true
+publish.workspace = true
+description.workspace = true
+authors.workspace = true
 
 [dependencies]
 caco-core.workspace = true
@@ -9,7 +12,6 @@ thiserror.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 reqwest.workspace = true
-cc.workspace = true
 regex.workspace = true
 html-escape.workspace = true
 unicode-normalization.workspace = true
@@ -32,6 +34,10 @@ test = true
 [[example]]
 name = "idgames_sync"
 path = "examples/idgames_sync/main.rs"
+
+# Version pin only.
+[target.'cfg(false)'.dependencies]
+cc.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true
