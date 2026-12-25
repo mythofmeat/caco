@@ -2,7 +2,7 @@
 
 These files say what caco does as seen from outside it: what you do, and what you then see on
 the screen, on disk, on the command line a sourceport is started with, or in what is sent to a
-server. How it does it is in `CLAUDE.md`, and how it should look and read is in `docs/ui.md`.
+server. How it does it is in the code, and how it should look and read is in `docs/ui.md`.
 
 Nothing runs them. There are no step definitions, and `cargo test` is what checks the behaviour
 they describe. A change to what caco does is a change to a scenario here too.

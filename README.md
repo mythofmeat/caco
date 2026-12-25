@@ -80,7 +80,7 @@ cask clears its quarantine flag on install. Apple silicon only.
 
 The version shown in the Help dialog (`F1`) is the workspace
 `version` in the root `Cargo.toml`. Releases are cut by the **release** workflow
-in the Actions tab, which bumps it — see `CLAUDE.md` for what it does.
+in the Actions tab, which bumps it.
 
 ## Quick Start
 

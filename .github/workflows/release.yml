@@ -121,6 +121,8 @@ jobs:
           pattern: "{arch,fedora,macos}"
           path: assets
           merge-multiple: true
+      # A job on the author's Gitea copies the .pkg.tar.zst and .rpm of each release into its
+      # registries, and reads their names and versions from the file names makepkg and rpmbuild give.
       - run: gh release create "$TAG" assets/* --generate-notes --verify-tag
         env:
           GH_TOKEN: ${{ github.token }}

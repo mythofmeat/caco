@@ -75,8 +75,7 @@ has to return. Nothing else in the crate opens a window. (`tests/ui_rules.rs`)
 ## Copy
 
 - **Say what the user gets, in the user's words.** "Fills in the ones you haven't set", not
-  "Existing values are never overwritten". How caco keeps a promise goes in `CLAUDE.md` or the
-  README.
+  "Existing values are never overwritten". How caco keeps a promise goes in the README.
 - **Not the implementation**: no prefix, recipe, remote, orphan, snapshot, row, schema or
   metadata where a person's word will do, and no absolute paths in a dialog's opening
   sentences. A path appears where the path is the point: a folder field, or where a lost file
@@ -114,7 +113,9 @@ has to return. Nothing else in the crate opens a window. (`tests/ui_rules.rs`)
   Enter plays the WAD under it. (`tests/interaction.rs`)
 - **Moving with the keyboard stays on the screen**, and clicking does not scroll, since what was
   clicked on is already being looked at. (`tests/interaction.rs`)
-- **Inputs are named after their label**: see `CLAUDE.md`.
+- **Inputs are named after their label** (`labelled_by`), or by `accessible_name` if there is
+  nothing visible to point at. `screenshots.rs` fails on one with no name, but a placeholder or a
+  tooltip is enough to pass it, and is often the wrong name.
 
 ## Telling the user something
 
@@ -145,5 +146,11 @@ The status bar, unless it has to be answered, in which case a dialog.
 compares the main surfaces with the images in `tests/snapshots/`, in CI,
 on a library it makes up. A change to how something looks fails there until the images are
 updated, so the images in the pull request are the review, including on the weekly dependency
-update, which would otherwise merge and release with nobody looking. `screenshots.rs` renders
-everything else, against a real library if there is one, and uploads the lot from CI.
+update, which would otherwise merge and release with nobody looking. To update them:
+
+```bash
+UPDATE_SNAPSHOTS=1 cargo test -p caco --test snapshots -- --ignored
+```
+
+`screenshots.rs` renders everything else, against a real library if there is one, and uploads
+the lot from CI.
