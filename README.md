@@ -933,6 +933,9 @@ real sourceport, kept out of the default run:
 cargo test -p caco-core --test sourceports_build -- --ignored --nocapture
 ```
 
+What caco does is written down in Gherkin in [`features/`](features/README.md). Nothing
+runs those files, so a change to what caco does needs making there as well.
+
 ## License
 
 MIT

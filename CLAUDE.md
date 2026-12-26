@@ -710,7 +710,7 @@ would be unreachable.
 ## Git Instructions
 
 - Commit working changes to git; keep the tree green between commits.
-- Update README.md and CLAUDE.md when adding or changing user-visible features.
+- Update README.md and CLAUDE.md when adding or changing user-visible features, and the scenarios in `features/`: they say in Gherkin what caco does as seen from outside, nothing runs them, and `features/README.md` says how they are written.
 - Quality gates before any commit: `cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace`. `.github/workflows/verify.yml` runs the same three on every pull request and push to `main`; there is no pre-commit hook, so CI is what enforces them.
 
 ### Commit messages
