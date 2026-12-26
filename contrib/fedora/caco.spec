@@ -16,7 +16,8 @@ BuildRequires:  gcc
 BuildRequires:  desktop-file-utils
 Requires:       hicolor-icon-theme
 # winit and wgpu dlopen these, so rpm's dependency scan can't see them. Without libXcursor, libXi or
-# libxkbcommon-x11, caco dies at startup in an X session.
+# libxkbcommon-x11, caco dies at startup in an X session. The list is from /proc/PID/maps of caco
+# running under Xvfb, then under headless weston: do that again after a winit or wgpu upgrade.
 Requires:       libwayland-client%{?_isa}
 Requires:       libxkbcommon%{?_isa}
 Requires:       libX11-xcb%{?_isa}

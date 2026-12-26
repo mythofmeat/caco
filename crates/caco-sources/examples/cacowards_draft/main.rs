@@ -9,6 +9,9 @@
 //! year now, for a maintainer. It reads wikitext saved by hand, because the wiki sits
 //! behind a Cloudflare challenge a browser passes and a client does not: open
 //! `https://doomwiki.org/w/index.php?title=Cacowards_2026&action=raw` and save it.
+//! Failing that, the Wayback Machine's captures of `action=edit` have the wikitext in
+//! their `<textarea>`.
+//!
 //! Add `--offline` to skip the idgames API, which is what fills in the ids of entries
 //! the page links by path, checks the rest against what the archive says they are,
 //! and looks for the ones a page only knows from a forum thread: an upload to the

@@ -1,4 +1,6 @@
 [workspace]
+# A new crate's name goes in the Cargo.lock patterns in .github/workflows/release.yml too, or the
+# next release is tagged and then can't be built.
 members = [
     "crates/caco-core",
     "crates/caco",

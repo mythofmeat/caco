@@ -7,8 +7,8 @@ use crate::theme;
 /// next: each section is a grid of its own, and they used to be as wide as their own keys.
 const KEYS_WIDTH: f32 = 150.0;
 
-/// What a filter can say. Everything the query parser takes is in `CLAUDE.md`, and this is
-/// what most people will want of it.
+/// What a filter can say: not everything `caco_core::db::query` takes, but what most people
+/// will want of it.
 const FILTERS: &[(&str, &str)] = &[
     ("road", "Finds it in titles, authors and descriptions"),
     ("author:skillsaw", "By who made it"),
